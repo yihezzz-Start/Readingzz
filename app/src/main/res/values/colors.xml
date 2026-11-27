@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#5B5BD6</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="surface">#FFFDFDFF</color>
+    <color name="text_primary">#FF1B1B1F</color>
+    <color name="text_secondary">#FF6B6B76</color>
+    <color name="cover_placeholder">#FFE8E8EF</color>
+    <color name="cover_missing">#FFD5D5DB</color>
+    <color name="warning">#FFC62828</color>
+    <color name="bar_scrim">#99000000</color>
+    <color name="page_outline">#FFD9D9E3</color>
+    <color name="group_title_bar">#FF5D4037</color>
+    <color name="brand_light">#1F5B5BD6</color>
+    <color name="ic_launcher_1_background">#FF867E8A</color>
+    <color name="ic_launcher_2_background">#FFA3A3B3</color>
+    <color name="ic_launcher_3_background">#FFCCD0E0</color>
+    <color name="ic_launcher_4_background">#FFB4CBE3</color>
+    <color name="ic_launcher_5_background">#FFDEE5E9</color>
+    <color name="ic_launcher_6_background">#FFC4CFD8</color>
+    <color name="ic_launcher_7_background">#FFE8D8DC</color>
+    <color name="ic_launcher_8_background">#FF99A0B1</color>
+    <color name="ic_launcher_9_background">#FFEBCFD3</color>
+    <color name="ic_launcher_10_background">#FFE0DEE8</color>
+    <color name="ic_launcher_11_background">#FFCCCAD7</color>
+</resources>

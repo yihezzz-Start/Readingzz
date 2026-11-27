@@ -1,0 +1,52 @@
+# ===== 构建产物 =====
+build/
+.gradle/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.hprof
+lint-results*.xml
+app/release/
+
+# ===== 本机配置 / IDE =====
+local.properties
+.idea/
+*.iml
+.vscode/
+.trae/
+.fleet/
+*.swp
+
+# ===== 签名与密钥（绝不提交）=====
+*.jks
+*.keystore
+*.p12
+key.properties
+signing.properties
+signingConfig.properties
+
+# ===== 日志 / 临时文件 / 抓帧证据 =====
+*.log
+epub_log*.txt
+logcat*.txt
+.tmp/
+tmp/
+.screenshots/
+.DS_Store
+Thumbs.db
+
+# ===== 样本书与版权素材（自行准备，不入库）=====
+*.zip
+*.epub
+*.cbz
+*.cbr
+/*.txt
+阅读.apk
+/11/
+/*.jpg
+/*.jpeg
+/*.png
