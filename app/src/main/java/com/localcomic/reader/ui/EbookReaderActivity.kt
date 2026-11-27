@@ -107,6 +107,7 @@ class EbookReaderActivity : AppCompatActivity() {
     private var barsVisible = true
     private var readingStartedAt = 0L
     private var activeDialog: Dialog? = null
+    private lateinit var screenOnKeeper: ScreenOnKeeper
     private var topInset = 0
     private var bottomInset = 0
     /** 首次 inset 分发只负责落尺寸，不触发分页重排（避免开书首帧后再重排一次）。 */
@@ -178,6 +179,7 @@ class EbookReaderActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityEbookReaderBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        screenOnKeeper = ScreenOnKeeper(this)
 
         logFirstFrames()
         WindowInsetsControllerCompat(window, binding.root).apply {
@@ -279,6 +281,7 @@ class EbookReaderActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        screenOnKeeper.onResume()
         if (::book.isInitialized) {
             readingStartedAt = SystemClock.elapsedRealtime()
             style = EbookSettingsStore.load(this)
@@ -299,8 +302,14 @@ class EbookReaderActivity : AppCompatActivity() {
         }
     }
 
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        screenOnKeeper.onInteraction()
+    }
+
     override fun onPause() {
         super.onPause()
+        screenOnKeeper.onPause()
         // 分页模式下 captureProgress() 不会更新进度，这里强制按当前页算一次，退出后位置才留得住。
         if (paged) {
             if (!restoring) updatePagedProgress()
@@ -333,6 +342,7 @@ class EbookReaderActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        screenOnKeeper.release()
         flushReadingTime()
         cancelTxtPaging()
         clearTxtCaches()

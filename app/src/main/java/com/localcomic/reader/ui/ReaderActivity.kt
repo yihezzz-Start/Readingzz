@@ -49,11 +49,13 @@ class ReaderActivity : AppCompatActivity() {
     /** 本次阅读会话开始时间（elapsedRealtime），0 表示未在计时。 */
     private var readingStartedAt = 0L
     private var activeDialog: Dialog? = null
+    private lateinit var screenOnKeeper: ScreenOnKeeper
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityReaderBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        screenOnKeeper = ScreenOnKeeper(this)
         hideSystemBars()
         applyReaderTheme()
 
@@ -145,11 +147,17 @@ class ReaderActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        screenOnKeeper.onResume()
         if (::book.isInitialized) {
             readingStartedAt = SystemClock.elapsedRealtime()
         }
         // 从目录/书签弹窗回来后重新进入沉浸状态，避免系统栏在顶部留下色条。
         applyImmersiveMode()
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        screenOnKeeper.onInteraction()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -159,11 +167,13 @@ class ReaderActivity : AppCompatActivity() {
 
     override fun onPause() {
         super.onPause()
+        screenOnKeeper.onPause()
         flushReadingTime()
         saveProgress()
     }
 
     override fun onDestroy() {
+        screenOnKeeper.release()
         flushReadingTime()
         if (::loader.isInitialized) loader.shutdown()
         if (::archive.isInitialized) archive.close()
